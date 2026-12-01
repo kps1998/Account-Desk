@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account Desk</title>
+  <link rel="stylesheet" href="style.css">
+  <main>
+    <header>
+      <p>Identity workspace</p>
+      <h1>Account Desk</h1>
+      <p>Manage your sign-in and update your password across sessions.</p>
+    </header>
+    <section id="guest" hidden>
+      <h2>Access your account</h2>
+      <form id="access">
+        <label>
+          Username<input id="handle" autocomplete="username" required maxlength="40">
+        </label>
+        <label>
+          Password<input id="password" autocomplete="current-password" type="password" required maxlength="128">
+        </label>
+        <p class="hint">For a new account, use 3–40 letters, digits, hyphens or underscores for the username. Use 12–128 characters with uppercase, lowercase and a digit for the password.</p>
+        <div>
+          <button value="login">Sign in</button>
+          <button value="register" class="secondary">Create account</button>
+        </div>
+      </form>
+    </section>
+    <section id="member" hidden>
+      <h2 id="welcome"></h2>
+      <form id="change">
+        <label>
+          Current password<input id="current" type="password" autocomplete="current-password" required>
+        </label>
+        <label>
+          New password<input id="replacement" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+        </label>
+        <p class="hint">Changing your password signs out your other sessions on their next request.</p>
+        <button>Change password</button>
+      </form>
+      <button id="logout" class="secondary">Sign out</button>
+    </section>
+    <p role="status" id="status"></p>
+  </main>
+  <script src="app.js"></script>
+</html>

@@ -1,0 +1,17 @@
+# Build outputs and local tools
+bin/
+obj/
+.gradle/
+build/
+.vs/
+.idea/
+local.properties
+*.user
+.DS_Store
+Thumbs.db
+# Local application data and launch secrets
+data/
+.env
+*.sqlite*
+*.jks
+*.keystore
