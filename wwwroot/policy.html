@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session Policy Lab | Account Desk</title><meta name="description" content="Simulate sign-in, session expiry and revocation policies against a repeatable timeline.">
+<link rel="stylesheet" href="policy.css"><script defer src="session-policy.js"></script><script defer src="policy.js"></script></head>
+<body><main>
+<header><strong class="brand">Account Desk</strong><h1>Session Policy Lab</h1><p>Turn two-device sign-in and timeout requirements into test cases. Run them against a model and export the timeline for your team.</p></header>
+<form id="policy-form">
+  <h2>Policy limits</h2>
+  <div class="limits"><label>Idle timeout (min)<input id="idle" type="number" min="1" max="43200" value="20" required></label>
+  <label>Absolute timeout (min)<input id="absolute" type="number" min="1" max="43200" value="90" required></label>
+  <label>Sensitive action freshness (min)<input id="fresh" type="number" min="1" max="43200" value="10" required></label></div>
+  <label class="check"><input id="revoke" type="checkbox" checked> Revoke other devices after a password change</label>
+  <div class="section-head"><h2>Event timeline</h2><div><button id="sample" class="secondary" type="button">Load example</button> <button id="add" class="secondary" type="button">Add event</button></div></div>
+  <p>Use minutes elapsed since the start. Events at the same minute run in row order.</p>
+  <div id="events"></div>
+  <div class="actions"><button type="submit">Run scenario</button><button id="export" type="button" class="secondary" disabled>Export scenario and results</button>
+  <label class="import">Open saved scenario<input id="import" type="file" accept="application/json,.json"></label></div>
+  <p id="error" role="alert"></p>
+</form>
+<section id="results" hidden><h2>Outcome</h2><p id="summary" role="status"></p><ol id="outcomes"></ol></section>
+<details><summary>Model rules</summary><p>Timeouts apply at the exact limit. Successful normal requests and reauthentication refresh the idle clock. Reauthentication refreshes sensitive-action eligibility, while the absolute clock keeps running. Password changes require a fresh session. A signed-out session stays revoked until that device signs in again. This is a simulation for writing test cases. Confirm the outcomes against your application’s actual session behavior.</p></details>
+</main></body></html>

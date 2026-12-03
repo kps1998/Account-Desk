@@ -1,5 +1,13 @@
 # Account Desk
 
+## Session Policy Lab
+
+[Open the lab](wwwroot/policy.html) in a modern browser. Enter limits for idle time, absolute lifetime and recent authentication. Build a multi-device timeline, set expected outcomes and run it. Export the scenario and results as JSON. Load that file again to reproduce the scenario.
+
+The lab models a single account. It allows a team to agree on exact boundaries and the scope of sign-out or password-change revocation before writing integration tests. The simulation takes no credentials. Run your resulting requirements against the actual application to verify its behavior. Run `node tests/policy.cjs` to check timeouts, freshness and revocation.
+
+## Original ASP.NET identity demonstration
+
 A small identity application that demonstrates one security-sensitive workflow from end to end. Create an account, sign in from two browsers, change the password in one and observe the other session become invalid on its next request.
 
 ![Account Desk sign-in and registration interface](docs/preview.png)

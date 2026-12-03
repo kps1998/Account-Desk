@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict");
+const {evaluate}=require("../wwwroot/session-policy.js");
+const policy={idle:15,absolute:30,fresh:5,revokeOthers:true};
+const step=(minute,device,action,expect)=>({minute,device,action,expect});
+const outcomes=(events,p=policy)=>evaluate(p,events).map(r=>r.outcome);
+assert.deepEqual(outcomes([step(0,"A","sign-in"),step(5,"A","sensitive"),step(6,"A","reauthenticate"),step(10,"A","sensitive"),step(25,"A","request")]),["allowed","reauth-required","allowed","allowed","idle-expired"]);
+assert.deepEqual(outcomes([step(0,"A","sign-in"),step(14,"A","request"),step(28,"A","reauthenticate"),step(30,"A","request")]),["allowed","allowed","allowed","absolute-expired"]);
+assert.deepEqual(outcomes([step(0,"A","sign-in"),step(30,"A","request")]),["allowed","idle-expired"]);
+const password=[step(0,"A","sign-in"),step(2,"B","sign-in"),step(3,"A","password-change"),step(4,"B","request"),step(5,"A","request")];
+assert.deepEqual(outcomes(password),["allowed","allowed","allowed","revoked","allowed"]);
+assert.deepEqual(outcomes(password,{...policy,revokeOthers:false}),["allowed","allowed","allowed","allowed","allowed"]);
+assert.deepEqual(outcomes([step(0,"A","sign-out"),step(0,"A","sign-in"),step(0,"B","sign-in"),step(4,"B","sign-out-all"),step(4,"A","request"),step(5,"A","sign-in"),step(5,"A","request")]),["no-session","allowed","allowed","allowed","revoked","allowed","allowed"]);
+assert.equal(evaluate(policy,[step(0,"A","request","allowed")])[0].match,false);
+assert.throws(()=>evaluate(policy,[step(1,"A","sign-in"),step(0,"A","request")]),/out-of-order/);
+assert.throws(()=>evaluate({...policy,idle:31},[step(0,"A","sign-in")]),/absolute/);
+console.log("Idle and absolute boundaries, fresh authentication, revocation and scenario validation passed.");
